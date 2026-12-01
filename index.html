@@ -3,73 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Midwest Quest · English 8</title>
+<title>Midwest Quest · English 8 E</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheerful road-trip game for 13-year-olds, clear and calm to read on an iPad
-   IDEA: a Midwest road trip – every game is a stop along the highway, the boss is a tornado
-   PICTURE: illustrated prairie scene (barn, silo, corn, school bus) with the player's avatar
+/* VOICE: cheerful road-trip game for 13-year-olds, calm and clear to read on an iPad
+   IDEA: a Midwest road trip – every part of the class test is a stop, the boss is a tornado
+   PICTURE: illustrated prairie scene (barn, silo, corn, road) with the player's avatar
    COLOUR and TYPE: sky blue field, wheat yellow support, barn red accent; Bungee headings, Nunito text
-   LAYOUT: sky band with avatar + daily challenge, stop cards below, game opens full screen */
+   LAYOUT: red bar with teachers' names, sky band with test check, stop cards, games open full screen */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f9fd,#0d1828);--card:light-dark(#ffffff,#16263c);--ink:light-dark(#13233a,#eef5ff);--mute:light-dark(#50627a,#a9bad0);
---sky:light-dark(#4bb3f0,#173a5e);--wheat:#f6c344;--barn:#d9452f;--ok:#1f9d55;--line:light-dark(#d6e4ef,#29415f)}
+--sky:light-dark(#4bb3f0,#173a5e);--wheat:#f6c344;--barn:#d9452f;--ok:#1f9d55;--line:light-dark(#d6e4ef,#29415f);--soft:light-dark(#eaf4fb,#1c304a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
-/* top bar */
 .top{position:sticky;top:0;z-index:5;background:var(--barn);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
-.logo{font-family:Bungee,sans-serif;font-size:20px;letter-spacing:.5px;margin-right:auto}
-.logo small{display:block;font:700 12px Nunito,sans-serif;opacity:.85}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:6px}
+.logo{font-family:Bungee,sans-serif;font-size:20px;margin-right:auto;line-height:1.1}
+.logo small{display:block;font:800 14px Nunito,sans-serif;opacity:.95;margin-top:3px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:99px;padding:6px 14px;font-weight:800;white-space:nowrap}
 .coin{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f6c344 55%,#c8901a);border:2px solid #9c6b0c;flex:none}
-.mini{width:42px;height:42px;border-radius:50%;overflow:hidden;border:3px solid #fff;flex:none;background:#fff}
-nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0}
+.mini{width:44px;height:44px;border-radius:50%;overflow:hidden;border:3px solid #fff;flex:none;background:#fff;padding:0}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0}
 nav.tabs button{border:0;background:var(--card);border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800;box-shadow:0 2px 0 var(--line)}
 nav.tabs button[aria-current=true]{background:var(--wheat);color:#13233a}
-/* hero */
 .hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:28px;padding-bottom:28px;position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:28px;padding-bottom:30px;position:relative;z-index:1}
 .scene{position:absolute;inset:0;width:100%;height:100%}
-.hero h1{font-size:clamp(32px,5vw,52px);text-shadow:0 3px 0 rgba(0,0,0,.18)}
-.hero p{margin:8px 0 16px;font-weight:700;max-width:34em}
-.panel{background:rgba(255,255,255,.94);color:#13233a;border-radius:20px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
-:root[data-theme=dark] .panel{background:rgba(13,24,40,.92);color:#eef5ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .panel{background:rgba(13,24,40,.92);color:#eef5ff}}
+.badge{display:inline-block;background:#fff;color:var(--barn);font-weight:800;border-radius:10px;padding:5px 12px;font-size:15px;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,5vw,50px);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero p{margin:10px 0 0;font-weight:700;max-width:34em}
+.panel{background:rgba(255,255,255,.95);color:#13233a;border-radius:20px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+:root[data-theme=dark] .panel{background:rgba(13,24,40,.93);color:#eef5ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .panel{background:rgba(13,24,40,.93);color:#eef5ff}}
 .who{display:flex;gap:14px;align-items:center}
-.bigav{width:110px;height:110px;border-radius:50%;overflow:hidden;border:4px solid var(--wheat);flex:none;background:#fff}
-.who label{font-size:13px;font-weight:800;color:var(--mute)}
-.who input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.bigav{width:96px;height:96px;border-radius:50%;overflow:hidden;border:4px solid var(--wheat);flex:none;background:#fff}
+label.l{font-size:13px;font-weight:800;opacity:.75}
+input.t,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.check{margin-top:14px}
+.check h3{font-size:16px;margin-bottom:8px}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;font-weight:800;margin:5px 0}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.crow span:last-child{text-align:right}
 .btn{border:0;border-radius:14px;padding:12px 22px;min-height:48px;font-weight:800;font-size:17px;background:var(--wheat);color:#13233a;box-shadow:0 4px 0 #b8871c}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8871c}
 .btn.red{background:var(--barn);color:#fff;box-shadow:0 4px 0 #8f2a1c}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
 .btn[disabled]{opacity:.5;cursor:default}
-.daily{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.daily b{display:block}
-.daily span{font-size:14px;color:var(--mute)}
-/* stop cards */
-.sec{padding:26px 0 40px}
+.sec{padding:22px 0 40px}
 .sec h2{font-size:28px;margin-bottom:6px}
-.sec .lead{color:var(--mute);margin:0 0 18px}
-.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;counter-reset:stop}
+.lead{color:var(--mute);margin:0 0 18px}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .stop{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;border:0;text-align:left;padding:0}
-.stop .art{height:120px;position:relative}
+.stop .art{height:110px;position:relative}
 .stop .art svg{position:absolute;inset:0;width:100%;height:100%}
 .stop .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .tag{font-size:13px;font-weight:800;color:var(--barn)}
-.stop h3{font-size:21px}
+.stop h3{font-size:20px}
 .stop p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .best{font-size:14px;font-weight:800;margin-top:8px}
-.stop:hover .art{filter:brightness(1.06)}
-/* shop / locker / trophies */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .item{background:var(--card);border-radius:16px;padding:12px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;border:3px solid transparent}
 .item.on{border-color:var(--wheat)}
@@ -77,7 +76,7 @@ nav.tabs button[aria-current=true]{background:var(--wheat);color:#13233a}
 .item b{font-size:15px}
 .item .btn{padding:8px 14px;min-height:44px;font-size:15px;width:100%}
 .lockerTop{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
-.lockerTop .bigav{width:160px;height:160px}
+.lockerTop .bigav{width:150px;height:150px}
 .stats{display:flex;gap:10px;flex-wrap:wrap}
 .stat{background:var(--card);border-radius:14px;padding:10px 16px;box-shadow:0 3px 0 var(--line)}
 .stat b{font-size:24px;display:block;font-family:Bungee,sans-serif}
@@ -88,29 +87,38 @@ h3.small{font-size:18px;margin:22px 0 10px}
 /* game */
 #game{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
 #game.open{display:block}
-.ghead{background:var(--sky);color:#fff}
+.ghead{background:var(--sky);color:#fff;position:sticky;top:0;z-index:2}
 .ghead .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
-.ghead h2{font-size:22px;margin-right:auto}
-.x{border:0;background:rgba(0,0,0,.22);color:#fff;border-radius:12px;min-height:44px;padding:8px 14px;font-weight:800}
+.ghead h2{font-size:21px;margin-right:auto}
+.x{border:0;background:rgba(0,0,0,.25);color:#fff;border-radius:12px;min-height:44px;padding:8px 14px;font-weight:800}
+.stage{max-width:820px;margin:0 auto;padding:0 16px 60px}
+.stage.wide{max-width:1150px}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
-.dots i{width:22px;height:10px;border-radius:5px;background:var(--line)}
-.dots i.r{background:var(--ok)}.dots i.w{background:var(--barn)}.dots i.c{background:var(--wheat)}
-.stage{max-width:760px;margin:0 auto;padding:0 16px 48px}
-.prompt{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 5px 0 var(--line);font-size:clamp(20px,3.2vw,26px);font-weight:800;line-height:1.4}
-.prompt .hint{display:block;font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
-.gap{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--wheat);text-align:center;color:var(--barn)}
-.opts{display:grid;gap:12px;margin:18px 0}
-.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:14px 18px;min-height:58px;font-size:20px;font-weight:800;text-align:left;box-shadow:0 4px 0 var(--line)}
+.dots i{width:20px;height:10px;border-radius:5px;background:var(--line)}
+.dots i.r{background:var(--ok)}.dots i.h{background:#9bd17a}.dots i.w{background:var(--barn)}.dots i.c{background:var(--wheat)}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 5px 0 var(--line)}
+.prompt{font-size:clamp(19px,2.8vw,24px);font-weight:800;line-height:1.9}
+.hint{display:block;font-size:14px;color:var(--mute);font-weight:700;line-height:1.4;margin-bottom:10px}
+.de{font-size:clamp(24px,4vw,32px);font-weight:800;line-height:1.25}
+.gapin{font:inherit;font-size:19px;font-weight:800;width:11em;max-width:100%;padding:4px 10px;border:0;border-bottom:4px solid var(--wheat);background:var(--soft);color:var(--ink);border-radius:8px 8px 0 0;min-height:44px;vertical-align:baseline}
+.gapin.short{width:8em}
+.gapin.ok,.t.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.gapin.no,.t.no{border-color:var(--barn);background:color-mix(in srgb,var(--barn) 12%,var(--card))}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bank span{border:2px dashed var(--mute);border-radius:10px;padding:4px 12px;font-weight:800;font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:12px;min-height:56px;font-size:17px;font-weight:800;box-shadow:0 4px 0 var(--line)}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
 .opt.wrong{border-color:var(--barn);background:color-mix(in srgb,var(--barn) 14%,var(--card))}
-.opt[disabled]{cursor:default}
-.fb{border-radius:16px;padding:14px 18px;margin-bottom:16px;font-weight:700}
+.fb{border-radius:16px;padding:14px 18px;margin:16px 0;font-weight:700}
 .fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card))}
 .fb.no{background:color-mix(in srgb,var(--barn) 12%,var(--card))}
+.fb.tip{background:var(--card);box-shadow:0 3px 0 var(--line)}
 .fb b{display:block;font-size:19px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.boss{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin:18px 0}
-.boss svg{width:120px;height:120px}
+.ctl{margin-top:16px}
+.boss{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;margin:18px 0}
+.boss svg{width:110px;height:110px}
 .hp{height:20px;background:var(--line);border-radius:10px;overflow:hidden;margin:6px 0}
 .hp i{display:block;height:100%;background:var(--barn);transition:width .4s}
 .hearts{display:flex;gap:4px}
@@ -118,54 +126,74 @@ h3.small{font-size:18px;margin:22px 0 10px}
 .end{text-align:center;padding:30px 0}
 .end h2{font-size:clamp(30px,6vw,46px);margin:10px 0}
 .end .big{font-size:22px;font-weight:800}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
+.sets .btn{text-align:left}
+.sets small{display:block;font-weight:700;font-size:14px;opacity:.75}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+.story{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 5px 0 var(--line);font-size:17px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.story h3{font-size:20px;margin-bottom:10px}
+.story p{margin:0 0 10px}
+.read .dots{margin-top:0}
+.blog{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+textarea{min-height:300px;line-height:1.6;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:15px;font-weight:700;min-height:40px;text-align:left}
+.chips button:hover{border-color:var(--wheat)}
+.ph h4{margin:10px 0 0;font-size:15px}
+.list{list-style:none;padding:0;margin:8px 0}
+.list li{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-weight:700}
+.list input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.auto li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--line);margin-top:2px}
+.auto li.ok::before{background:var(--ok)}
+.used{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.used span{background:color-mix(in srgb,var(--ok) 15%,var(--card));border-radius:8px;padding:2px 8px;font-size:14px;font-weight:800}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#13233a;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none;max-width:92vw}
 .toast.show{display:block;animation:pop .35s ease-out}
 @keyframes pop{from{transform:translate(-50%,20px);opacity:0}}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.toast.show,.shake{animation:none}.hp i{transition:none}}
-@media (max-width:700px){.hero .wrap{grid-template-columns:1fr}.boss{grid-template-columns:80px minmax(0,1fr)}.boss svg{width:80px;height:80px}}
-.foot{font-size:13px;color:var(--mute);padding:10px 0 30px}
+@media (max-width:860px){.read,.blog{grid-template-columns:1fr}.story{position:static;max-height:none}}
+@media (max-width:700px){.hero .wrap{grid-template-columns:1fr}.boss{grid-template-columns:80px minmax(0,1fr)}.boss svg{width:80px;height:80px}.opts{grid-template-columns:1fr}}
+.foot{font-size:14px;color:var(--mute);padding:10px 0 30px}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <div class="logo">MIDWEST QUEST<small>English 8 · E-Kurs · Teens in the Midwest</small></div>
+  <div class="logo">MIDWEST QUEST<small>English 8 · E-Kurs · Frau Bitter &amp; Herr Resulaj</small></div>
   <span class="pill"><span class="coin"></span><span id="coins">0</span></span>
   <button class="mini" id="miniAv" data-go="locker" aria-label="Zum Locker"></button>
 </div></header>
 
 <section class="hero">
   <svg class="scene" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa3e6"/><stop offset="1" stop-color="#9fdcff"/></linearGradient></defs>
-    <rect width="600" height="300" fill="url(#sk)" opacity=".55"/>
+    <rect width="600" height="300" fill="#3aa3e6" opacity=".35"/>
     <circle cx="520" cy="60" r="34" fill="#ffe27a" opacity=".9"/>
     <path d="M0 210 Q150 170 300 200 T600 190 V300 H0Z" fill="#7cc36b"/>
     <path d="M0 235 Q200 205 380 230 T600 225 V300 H0Z" fill="#f6c344"/>
     <g stroke="#d9a42a" stroke-width="3" opacity=".7"><path d="M0 255 L600 250"/><path d="M0 272 L600 268"/><path d="M0 289 L600 286"/></g>
     <path d="M330 300 Q360 240 470 222 L490 222 Q400 245 380 300Z" fill="#5b6470"/>
     <g transform="translate(445 150)"><rect x="0" y="20" width="70" height="55" fill="#d9452f"/><path d="M-6 22 L35 -6 L76 22Z" fill="#a8301f"/><rect x="25" y="45" width="20" height="30" fill="#fff"/><path d="M25 45 L45 75 M45 45 L25 75" stroke="#d9452f" stroke-width="3"/></g>
-    <g transform="translate(525 130)"><rect width="26" height="95" fill="#c9d3dc"/><path d="M0 0 Q13 -16 26 0Z" fill="#9aa8b5"/><path d="M0 30H26M0 60H26" stroke="#9aa8b5" stroke-width="2"/></g>
+    <g transform="translate(525 130)"><rect width="26" height="95" fill="#c9d3dc"/><path d="M0 0 Q13 -16 26 0Z" fill="#9aa8b5"/></g>
   </svg>
   <div class="wrap">
     <div>
-      <h1>Road trip through Unit&nbsp;2!</h1>
-      <p>Play the games, collect coins and get a new look for your avatar. Every stop trains modal verbs, if-clauses or words from the unit.</p>
-      <p style="font-size:15px;opacity:.95;margin-top:-6px">Spiele die Stationen, sammle Münzen und kaufe neue Sachen für deinen Avatar.</p>
+      <span class="badge">E-Kurs 8 · Frau Bitter &amp; Herr Resulaj</span>
+      <h1>Get ready for test No.&nbsp;2!</h1>
+      <p>Unit 2 · Teens in the Midwest. Practise reading, vocabulary, substitute forms, if-clauses and writing – and collect coins for your avatar.</p>
+      <p style="font-size:15px;opacity:.95">Eure Übungsseite für die Klassenarbeit. Alle Antworten werden eingetippt – genau wie in der Arbeit.</p>
     </div>
     <div class="panel">
       <div class="who">
         <div class="bigav" id="heroAv"></div>
         <div style="flex:1">
-          <label for="name">Your name / team</label>
-          <input id="name" maxlength="24" placeholder="z. B. Mia & Ben" autocomplete="off">
+          <label class="l" for="name">Your name / team</label>
+          <input class="t" id="name" maxlength="24" placeholder="z. B. Mia & Ben" autocomplete="off">
         </div>
       </div>
-      <div class="daily">
-        <button class="btn red" id="dailyBtn">Daily challenge</button>
-        <div><b>6 mixed questions</b><span id="dailyTxt">Heute doppelte Münzen!</span></div>
-      </div>
+      <div class="check"><h3>Your test check</h3><div id="testCheck"></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn red" id="dailyBtn">Daily challenge</button><span id="dailyTxt" style="font-size:14px;font-weight:700"></span></div>
     </div>
   </div>
 </section>
@@ -179,7 +207,7 @@ h3.small{font-size:18px;margin:22px 0 10px}
 <main class="wrap">
   <section class="sec" id="v-play">
     <h2>Stops on the road</h2>
-    <p class="lead">Kein Zeitlimit. Bei jeder Aufgabe hilft dir der Tipp-Knopf.</p>
+    <p class="lead">Jede Station übt einen Teil der Klassenarbeit. Kein Zeitlimit – und bei jeder Aufgabe gibt es einen Tipp.</p>
     <div class="road" id="road"></div>
   </section>
   <section class="sec" id="v-locker" hidden>
@@ -201,7 +229,7 @@ h3.small{font-size:18px;margin:22px 0 10px}
     <p class="lead" id="trophyLead"></p>
     <div class="grid" id="trophyGrid"></div>
   </section>
-  <p class="foot">Midwest Quest · Übungsseite für die Unit „Teens in the Midwest“. Fortschritt bleibt in diesem Browser gespeichert.</p>
+  <p class="foot">Midwest Quest · Übungsseite von Frau Bitter und Herrn Resulaj für den E-Kurs 8, Unit 2 „Teens in the Midwest“. Der Fortschritt bleibt nur in diesem Browser gespeichert.</p>
 </main>
 
 <section id="game" aria-live="polite">
@@ -211,88 +239,13 @@ h3.small{font-size:18px;margin:22px 0 10px}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="inhalte.js"></script>
 <script>
 {
-/* =====================================================================
-   INHALTE – hier kannst du Aufgaben ändern oder ergänzen.
-   Grammatik: q = Satz mit ___ als Lücke, o = Antworten (die ERSTE ist richtig,
-   die Reihenfolge wird im Spiel gemischt), t = Tipp auf Deutsch.
-   ===================================================================== */
-const RULES = [
- {q:"Jake ___ swim very well. He's on the school swim team.",o:["can","must","needn't"],t:"Fähigkeit (etwas können) → can."},
- {q:"You ___ talk during the test. It's not allowed.",o:["mustn't","don't have to","needn't"],t:"Verbot (nicht dürfen) → mustn't. Achtung: needn't heißt „nicht müssen“!"},
- {q:"It's Saturday, so we ___ get up early.",o:["needn't","mustn't","can't"],t:"Es ist nicht nötig (nicht müssen) → needn't / don't have to."},
- {q:"Excuse me, ___ I open the window?",o:["may","must","needn't"],t:"Höflich um Erlaubnis fragen → may (oder can)."},
- {q:"You look tired. You ___ go to bed earlier.",o:["should","mustn't","can't"],t:"Ein Rat (sollte) → should."},
- {q:"All students ___ wear their ID card at school. It's a rule.",o:["must","may","needn't"],t:"Eine Regel / Pflicht → must."},
- {q:"Emma ___ come to the party. She's ill.",o:["can't","mustn't","needn't"],t:"Sie ist krank – sie ist nicht in der Lage → can't."},
- {q:"You ___ bring food. There's free lunch for everybody.",o:["needn't","mustn't","can't"],t:"Nicht nötig (nicht müssen) → needn't."},
- {q:"Students ___ leave the school campus during lunch break. It's against the rules.",o:["mustn't","needn't","should"],t:"Gegen die Regeln = verboten → mustn't."},
- {q:"My host family is great. I ___ use their bike whenever I want.",o:["can","must","needn't"],t:"Erlaubnis (dürfen) → can."},
- {q:"___ you help me with my homework, please?",o:["Can","Must","Needn't"],t:"Um Hilfe bitten → Can you …?"},
- {q:"You ___ forget your passport for the exchange year!",o:["mustn't","needn't","don't have to"],t:"Du darfst es auf keinen Fall vergessen → mustn't."},
- {q:"If you want a job at the diner, you ___ be friendly to customers.",o:["must","needn't","mustn't"],t:"Das ist notwendig / Pflicht → must."},
- {q:"You ___ wear a suit to the job interview, but you should look neat.",o:["don't have to","mustn't","can't"],t:"Nicht nötig → don't have to. (mustn't = verboten)"}
-];
-const TIME = [
- {q:"Last year I ___ speak English very well.",o:["wasn't able to","won't be able to","am not able to"],t:"Last year = Vergangenheit → wasn't able to (oder couldn't)."},
- {q:"Next year Mia ___ drive a car.",o:["will be able to","was able to","can to"],t:"Next year = Zukunft → will be able to. „will can“ gibt es nicht!"},
- {q:"Yesterday we ___ stay at school until 5 pm.",o:["had to","must","will have to"],t:"must hat keine Vergangenheitsform → had to."},
- {q:"Tomorrow you ___ get up at 6 for the field trip.",o:["will have to","had to","must to"],t:"Tomorrow = Zukunft → will have to."},
- {q:"At my old school we ___ use our phones in the breaks.",o:["weren't allowed to","won't be allowed to","mustn't"],t:"Früher (Vergangenheit) nicht dürfen → weren't allowed to."},
- {q:"Next summer I ___ stay up late at camp.",o:["will be allowed to","was allowed to","may to"],t:"Zukunft + dürfen → will be allowed to."},
- {q:"When I was five, I ___ ride a bike.",o:["could","can","will be able to"],t:"Vergangenheit von can → could (oder was able to)."},
- {q:"Last weekend Tom ___ work at the store, so he went fishing.",o:["didn't have to","mustn't","won't have to"],t:"Vergangenheit + nicht müssen → didn't have to."},
- {q:"In the future, students ___ go to school on Saturdays – I hope!",o:["won't have to","didn't have to","mustn't"],t:"Zukunft + nicht müssen → won't have to."},
- {q:"Have you ___ finish your project yet?",o:["been able to","could","can"],t:"Nach have/has brauchst du die Ersatzform → been able to."},
- {q:"I'd like to ___ play the guitar.",o:["be able to","can","could"],t:"Nach to steht nie can → to be able to."},
- {q:"Two years ago my sister ___ go to the USA for an exchange year.",o:["was allowed to","will be allowed to","may"],t:"Two years ago = Vergangenheit → was allowed to."},
- {q:"Sam ___ come to practice yesterday because he had a cold.",o:["couldn't","can't","won't be able to"],t:"Yesterday = Vergangenheit → couldn't."}
-];
-const DINER = [
- {q:"If it ___ tomorrow, we will stay inside.",o:["rains","will rain","rained"],t:"Im if-Teil steht simple present – nie will!"},
- {q:"If you work hard, you ___ the test.",o:["will pass","passed","would pass"],t:"Im Hauptsatz steht will + Verb."},
- {q:"If Lily ___ a job at the diner, she will save money for a car.",o:["gets","will get","get"],t:"if-Teil: simple present. he/she/it – das s muss mit!"},
- {q:"We ___ late if we don't hurry.",o:["will be","are being","were"],t:"Der Hauptsatz kann auch vorne stehen: will + Verb."},
- {q:"If they ___ the bus, they will walk to school.",o:["miss","will miss","missed"],t:"if-Teil: simple present → miss."},
- {q:"If you ___ me, I'll help you.",o:["call","will call","calls"],t:"if-Teil: simple present. you → ohne s."},
- {q:"If it's sunny on Saturday, we ___ to the lake.",o:["will go","went","goes"],t:"Hauptsatz: will + Verb → will go."},
- {q:"Your host family ___ happy if you help in the house.",o:["will be","is being","be"],t:"Hauptsatz: will + Verb → will be."},
- {q:"If he ___ his homework, he can't play baseball.",o:["doesn't do","won't do","don't do"],t:"Verneinung im simple present: he → doesn't + Verb."},
- {q:"If you ___ a tornado warning, go to the basement!",o:["hear","will hear","heard"],t:"if-Teil: simple present. Im Hauptsatz darf auch ein Befehl stehen."},
- {q:"If we leave now, we ___ the game.",o:["won't miss","didn't miss","don't missing"],t:"Hauptsatz verneint: won't + Verb."},
- {q:"If my parents ___ yes, I'll go to the USA next year.",o:["say","will say","says"],t:"if-Teil: simple present. parents = they → ohne s."}
-];
-/* Vokabeln: de = Deutsch, en = Englisch, c = Thema.
-   TIPP: Ersetze diese Liste durch die Wörter aus eurem Buch. */
-const VOCAB = [
- {de:"die Cafeteria / Mensa",en:"cafeteria",c:"At school"},
- {de:"das Schließfach",en:"locker",c:"At school"},
- {de:"der Stundenplan",en:"schedule",c:"At school"},
- {de:"das Wahlfach",en:"elective",c:"At school"},
- {de:"die Klassenstufe",en:"grade",c:"At school"},
- {de:"der Flur",en:"hallway",c:"At school"},
- {de:"der Schulleiter / die Schulleiterin",en:"principal",c:"At school"},
- {de:"die Abschlussfeier",en:"graduation",c:"At school"},
- {de:"die Gastfamilie",en:"host family",c:"Exchange year"},
- {de:"der Austauschschüler",en:"exchange student",c:"Exchange year"},
- {de:"Heimweh haben",en:"to be homesick",c:"Exchange year"},
- {de:"im Ausland",en:"abroad",c:"Exchange year"},
- {de:"sich gewöhnen an",en:"to get used to",c:"Exchange year"},
- {de:"die Erfahrung",en:"experience",c:"Exchange year"},
- {de:"sich bewerben um",en:"to apply for",c:"Jobs"},
- {de:"das Vorstellungsgespräch",en:"job interview",c:"Jobs"},
- {de:"verdienen",en:"to earn",c:"Jobs"},
- {de:"der Kunde / die Kundin",en:"customer",c:"Jobs"},
- {de:"zuverlässig",en:"reliable",c:"Jobs"},
- {de:"geduldig",en:"patient",c:"Jobs"},
- {de:"Teilzeit-",en:"part-time",c:"Jobs"},
- {de:"den Rasen mähen",en:"to mow the lawn",c:"Jobs"},
- {de:"der Lohn",en:"wage",c:"Jobs"},
- {de:"der Kollege / die Kollegin",en:"co-worker",c:"Jobs"}
-];
+const VOC = (window.VOCAB||[]).map(([en,de,set]) => ({en, de, set, ans:en.split("|"), show:en.split("|")[0]}));
+const SETS = window.VOCAB_SETS||{}, ADJ = window.ADJ||[], SUB = window.SUB||[], IFC = window.IFC||[], STORIES = window.STORIES||[], BLOG = window.BLOG||{phrases:{},points:[]};
 
-/* ===== Shop ===== */
+/* ===== Shop & Trophäen ===== */
 const SHOP = [
  {id:"s-blue",k:"shirt",n:"Blue shirt",p:0,c:"#2f7fd1"},
  {id:"s-red",k:"shirt",n:"Barn red shirt",p:20,c:"#d9452f"},
@@ -310,40 +263,78 @@ const SHOP = [
  {id:"b-night",k:"bg",n:"Starry night",p:80}
 ];
 const KINDS = {shirt:"Shirts",hat:"Hats",bg:"Backgrounds"};
-
 const TROPHIES = [
  {id:"first",n:"First stop",d:"Spiele deine erste Runde."},
  {id:"perfect",n:"No mistakes",d:"Schaffe eine Runde ohne Fehler."},
- {id:"all",n:"Full road trip",d:"Spiele alle vier Stationen."},
+ {id:"all",n:"Full road trip",d:"Spiele alle sieben Stationen."},
+ {id:"words",n:"Word master",d:"Übe alle fünf Vokabel-Teile."},
  {id:"boss",n:"Storm chaser",d:"Besiege den Tornado-Boss."},
- {id:"streak",n:"Hot streak",d:"10 richtige Antworten hintereinander."},
+ {id:"reader",n:"Bookworm",d:"Lies beide Geschichten."},
+ {id:"blogger",n:"Blogger",d:"Schreibe einen Blog mit mindestens 90 Wörtern."},
+ {id:"streak",n:"Hot streak",d:"10 Aufgaben hintereinander sofort richtig."},
  {id:"rich",n:"Piggy bank",d:"Sammle insgesamt 150 Münzen."},
  {id:"shop",n:"New look",d:"Kaufe dein erstes Teil im Shop."},
  {id:"daily",n:"Every day counts",d:"Schaffe die Daily challenge an 3 Tagen."}
 ];
-
 const GAMES = [
- {id:"rules",title:"Small-Town Rules",tag:"Modal verbs · present",desc:"can, must, mustn't, needn't, may, should – what are the rules?",pool:RULES,n:8,art:"barn"},
- {id:"time",title:"Time Travel Trouble",tag:"Substitutes · past & future",desc:"had to, was able to, will be allowed to … travel through time!",pool:TIME,n:8,art:"clock"},
- {id:"diner",title:"If-Clause Diner",tag:"If-clauses type I",desc:"If you order a burger, you will get fries. Finish the sentences!",pool:DINER,n:8,art:"diner"},
- {id:"boss",title:"Tornado Boss",tag:"Vocabulary boss",desc:"Words from the unit. Hit the tornado 12 times before you lose 3 hearts!",pool:VOCAB,n:0,art:"tornado"}
+ {id:"reading",title:"Midwest Stories",tag:"Reading",desc:"Read a story. Right, wrong or not in the text? Correct sentences and answer questions.",art:"book"},
+ {id:"words",title:"Word Rodeo",tag:"Vocabulary",desc:"All words from Unit 2. Read the German word and type the English one.",art:"lasso"},
+ {id:"adj",title:"Adjective Detective",tag:"Vocabulary · Describing people",desc:"Bossy, lazy or generous? Find the right adjective for each person.",art:"glass"},
+ {id:"sub",title:"Time Travel Trouble",tag:"Grammar · Substitute forms",desc:"had to, was able to, wasn't allowed to … in the simple past.",art:"clock"},
+ {id:"ifc",title:"If-Clause Diner",tag:"Grammar · If-clauses type I",desc:"If you finish the sentence, you will get coins! Both parts.",art:"diner"},
+ {id:"boss",title:"Tornado Boss",tag:"Vocabulary boss",desc:"Type the words fast and right. Hit the tornado 10 times before you lose 4 hearts!",art:"tornado"},
+ {id:"blog",title:"Blog Studio",tag:"Writing",desc:"Write a blog about your first week at an American high school. With word bank and checklist.",art:"laptop"}
 ];
 
 /* ===== Speicher ===== */
 const KEY = "midwestQuest.v1";
-const fresh = () => ({name:"",coins:0,total:0,owned:["s-blue","h-none","b-sky"],wear:{shirt:"s-blue",hat:"h-none",bg:"b-sky"},tro:{},played:{},best:{},days:[],lastDaily:""});
+const fresh = () => ({name:"",coins:0,total:0,owned:["s-blue","h-none","b-sky"],wear:{shirt:"s-blue",hat:"h-none",bg:"b-sky"},tro:{},played:{},best:{},days:[],lastDaily:"",sets:{},stories:{},blog:"",blogPaid:""});
 let S = fresh();
 try{const r = JSON.parse(localStorage.getItem(KEY)); if(r) S = Object.assign(fresh(), r);}catch(e){}
 const save = () => {try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){}};
 const today = () => {const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 let tt;
 const toast = m => {const t=$("#toast");t.textContent=m;t.classList.remove("show");void t.offsetWidth;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600);};
 
-/* ===== Avatar (SVG) ===== */
+/* ===== Antworten prüfen ===== */
+function norm(s){
+  return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”"]/g,"")
+   .replace(/won't/g,"will not").replace(/can't|cannot/g,"can not").replace(/n't/g," not").replace(/'ll/g," will").replace(/'re/g," are").replace(/'m/g," am")
+   .replace(/[-–]/g," ").replace(/[.,!?;:]/g," ").replace(/\s+/g," ").trim();
+}
+const squash = s => s.replace(/ /g,"");
+function same(input, answers){
+  const a = norm(input);
+  return answers.some(x => {const b = norm(x); return a === b || squash(a) === squash(b);});
+}
+function vocabForms(en){
+  const out = new Set();
+  en.split("|").forEach(x => {
+    let b = norm(x.replace(/\(AE\)/g,""));
+    const vars = [b, norm(b.replace(/\([^)]*\)/g,"")), norm(b.replace(/[()]/g,""))];
+    vars.forEach(v => { v = v.replace(/\b(sb|somebody|sth|something)\b/g,"").replace(/\s+/g," ").trim(); out.add(v); out.add(v.replace(/^to /,"")); });
+  });
+  return [...out].filter(Boolean);
+}
+function vocabOk(input, en){
+  let a = norm(input).replace(/\b(sb|somebody|sth|something)\b/g,"").replace(/\s+/g," ").trim();
+  return vocabForms(en).some(f => a === f || a.replace(/^to /,"") === f || squash(a) === squash(f));
+}
+function dist(a,b){
+  const m=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}
+  return m[b.length];
+}
+const close = (input, answers) => { const a = norm(input); return a.length > 3 && answers.some(x => dist(a, norm(x)) <= (a.length > 7 ? 2 : 1)); };
+const hasAll = (text, groups, min) => { const t = " " + norm(text) + " "; const hits = groups.filter(g => g.some(w => t.includes(norm(w)))).length; return hits >= (min || groups.length); };
+const words = s => (String(s).trim().match(/[A-Za-zÄÖÜäöüß'’-]+/g) || []).length;
+
+/* ===== Avatar ===== */
 const item = id => SHOP.find(x => x.id === id);
 function avatar(w){
   const bgs = {
@@ -367,18 +358,21 @@ function avatar(w){
    '<circle cx="38" cy="53" r="3" fill="#f2a08a" opacity=".5"/><circle cx="62" cy="53" r="3" fill="#f2a08a" opacity=".5"/>'+(hats[w.hat]||"")+'</svg>';
 }
 
-/* ===== Bilder für die Stationen ===== */
+/* ===== Stationsbilder ===== */
 const ART = {
-  barn:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#9fdcff"/><rect y="88" width="300" height="32" fill="#7cc36b"/><g transform="translate(110 22)"><rect y="26" width="80" height="62" fill="#d9452f"/><path d="M-8 28 L40 -4 L88 28Z" fill="#a8301f"/><rect x="28" y="52" width="24" height="36" fill="#fff"/><path d="M28 52 L52 88M52 52 L28 88" stroke="#d9452f" stroke-width="3"/></g><g transform="translate(210 40)"><rect width="24" height="50" fill="#c9d3dc"/><path d="M0 0 Q12 -14 24 0Z" fill="#9aa8b5"/></g></svg>',
-  clock:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#7a4fc4"/><g fill="#fff" opacity=".6"><circle cx="30" cy="20" r="2"/><circle cx="260" cy="30" r="2"/><circle cx="220" cy="95" r="1.5"/><circle cx="60" cy="90" r="1.5"/></g><circle cx="150" cy="60" r="42" fill="#f6c344"/><circle cx="150" cy="60" r="34" fill="#fff"/><path d="M150 60 L150 36 M150 60 L168 70" stroke="#13233a" stroke-width="5" stroke-linecap="round"/><path d="M80 60 H100 M200 60 H220" stroke="#fff" stroke-width="4" stroke-dasharray="6 6"/></svg>',
-  diner:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#ffcf5a"/><rect x="60" y="34" width="180" height="70" rx="10" fill="#c9d3dc"/><rect x="60" y="34" width="180" height="14" fill="#d9452f"/><g fill="#9fdcff"><rect x="76" y="56" width="34" height="28"/><rect x="190" y="56" width="34" height="28"/></g><rect x="134" y="56" width="32" height="48" fill="#13233a"/><rect x="104" y="12" width="92" height="24" rx="6" fill="#13233a"/><text x="150" y="29" text-anchor="middle" font-family="Bungee,sans-serif" font-size="13" fill="#f6c344">DINER</text></svg>',
-  tornado:'<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#4d5d73"/><rect y="96" width="300" height="24" fill="#f6c344"/><g fill="#c9d3dc"><ellipse cx="150" cy="20" rx="56" ry="10"/><ellipse cx="152" cy="40" rx="42" ry="9"/><ellipse cx="148" cy="58" rx="30" ry="8"/><ellipse cx="152" cy="75" rx="18" ry="7"/><ellipse cx="150" cy="90" rx="8" ry="5"/></g><circle cx="138" cy="38" r="4" fill="#13233a"/><circle cx="162" cy="38" r="4" fill="#13233a"/><path d="M140 52 Q150 46 160 52" stroke="#13233a" stroke-width="3" fill="none"/></svg>'
+  book:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#3c9a4e"/><path d="M80 25 Q115 15 150 28 Q185 15 220 25 V92 Q185 82 150 95 Q115 82 80 92Z" fill="#fff"/><path d="M150 28 V95" stroke="#c9d3dc" stroke-width="3"/><g stroke="#9aa8b5" stroke-width="3"><path d="M95 40 H135M95 52 H135M95 64 H130M165 40 H205M165 52 H205M165 64 H200"/></g></svg>',
+  lasso:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#f6c344"/><ellipse cx="150" cy="52" rx="60" ry="26" fill="none" stroke="#8a5a2b" stroke-width="7"/><path d="M200 66 Q240 90 270 70" stroke="#8a5a2b" stroke-width="7" fill="none"/><text x="150" y="60" text-anchor="middle" font-family="Bungee,sans-serif" font-size="22" fill="#d9452f">ABC</text></svg>',
+  glass:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#7a4fc4"/><circle cx="135" cy="50" r="30" fill="#bfe6ff" stroke="#fff" stroke-width="8"/><path d="M157 72 L190 100" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="127" cy="46" r="5" fill="#13233a"/><circle cx="145" cy="46" r="5" fill="#13233a"/><path d="M125 60 Q136 66 147 60" stroke="#13233a" stroke-width="3" fill="none"/></svg>',
+  clock:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#2f7fd1"/><g fill="#fff" opacity=".6"><circle cx="30" cy="20" r="2"/><circle cx="260" cy="30" r="2"/><circle cx="220" cy="95" r="1.5"/></g><circle cx="150" cy="55" r="40" fill="#f6c344"/><circle cx="150" cy="55" r="32" fill="#fff"/><path d="M150 55 L150 32 M150 55 L132 64" stroke="#13233a" stroke-width="5" stroke-linecap="round"/><path d="M80 55 H100" stroke="#fff" stroke-width="4" stroke-dasharray="6 6"/><path d="M95 45 L80 55 L95 65" stroke="#fff" stroke-width="4" fill="none"/></svg>',
+  diner:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#ffcf5a"/><rect x="60" y="34" width="180" height="70" rx="10" fill="#c9d3dc"/><rect x="60" y="34" width="180" height="14" fill="#d9452f"/><g fill="#9fdcff"><rect x="76" y="56" width="34" height="28"/><rect x="190" y="56" width="34" height="28"/></g><rect x="134" y="56" width="32" height="48" fill="#13233a"/><rect x="104" y="10" width="92" height="24" rx="6" fill="#13233a"/><text x="150" y="27" text-anchor="middle" font-family="Bungee,sans-serif" font-size="13" fill="#f6c344">DINER</text></svg>',
+  tornado:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#4d5d73"/><rect y="88" width="300" height="22" fill="#f6c344"/><g fill="#c9d3dc"><ellipse cx="150" cy="18" rx="56" ry="10"/><ellipse cx="152" cy="37" rx="42" ry="9"/><ellipse cx="148" cy="54" rx="30" ry="8"/><ellipse cx="152" cy="70" rx="18" ry="7"/><ellipse cx="150" cy="84" rx="8" ry="5"/></g><circle cx="138" cy="35" r="4" fill="#13233a"/><circle cx="162" cy="35" r="4" fill="#13233a"/><path d="M140 49 Q150 43 160 49" stroke="#13233a" stroke-width="3" fill="none"/></svg>',
+  laptop:'<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#d9452f"/><rect x="95" y="18" width="110" height="68" rx="6" fill="#13233a"/><rect x="103" y="26" width="94" height="52" fill="#fff"/><path d="M80 86 H220 L210 96 H90Z" fill="#c9d3dc"/><g stroke="#9aa8b5" stroke-width="3"><path d="M111 38 H170M111 48 H185M111 58 H160M111 68 H178"/></g><circle cx="186" cy="38" r="5" fill="#f6c344"/></svg>'
 };
 const TORNADO = '<svg viewBox="0 0 120 120"><g fill="#9aa8b5"><ellipse cx="60" cy="18" rx="50" ry="12"/><ellipse cx="62" cy="40" rx="38" ry="11"/><ellipse cx="58" cy="60" rx="27" ry="10"/><ellipse cx="62" cy="80" rx="17" ry="8"/><ellipse cx="60" cy="100" rx="8" ry="6"/></g><circle cx="48" cy="36" r="5" fill="#13233a"/><circle cx="74" cy="36" r="5" fill="#13233a"/><path d="M40 28 L54 32 M82 28 L68 32" stroke="#13233a" stroke-width="3"/><path d="M50 52 Q61 45 72 52" stroke="#13233a" stroke-width="3" fill="none"/></svg>';
 const heart = on => '<svg viewBox="0 0 24 24"><path d="M12 21 C5 15 2 11.5 2 8 A5 5 0 0 1 12 6 A5 5 0 0 1 22 8 C22 11.5 19 15 12 21Z" fill="'+(on?"#d9452f":"#c9d3dc")+'"/></svg>';
 const cup = got => '<svg viewBox="0 0 70 70"><path d="M20 8 H50 V26 A15 15 0 0 1 20 26Z" fill="'+(got?"#f6c344":"#c9d3dc")+'"/><path d="M20 12 H10 Q10 28 22 28 M50 12 H60 Q60 28 48 28" stroke="'+(got?"#d9a42a":"#aab6c2")+'" stroke-width="4" fill="none"/><rect x="31" y="40" width="8" height="12" fill="'+(got?"#d9a42a":"#aab6c2")+'"/><rect x="20" y="52" width="30" height="9" rx="3" fill="'+(got?"#d9452f":"#aab6c2")+'"/></svg>';
 
-/* ===== Ansichten ===== */
+/* ===== Startseite ===== */
 function award(id){
   if(S.tro[id]) return;
   S.tro[id] = today(); save();
@@ -386,18 +380,22 @@ function award(id){
   setTimeout(() => toast("Trophy: " + t.n + "!"), 700);
 }
 function addCoins(n){ S.coins += n; S.total += n; if(S.total >= 150) award("rich"); }
-
+const pct = id => Math.round(S.best[id] || 0);
 function renderTop(){
   $("#coins").textContent = S.coins;
   $("#miniAv").innerHTML = avatar(S.wear);
   $("#heroAv").innerHTML = avatar(S.wear);
-  const done = S.lastDaily === today();
-  $("#dailyTxt").textContent = done ? "Heute geschafft! Morgen gibt es wieder doppelte Münzen." : "Heute doppelte Münzen!";
+  $("#dailyTxt").textContent = S.lastDaily === today() ? "Heute geschafft!" : "Heute doppelte Münzen!";
+  const blogP = Math.min(100, Math.round(words(S.blog) / 100 * 100));
+  const rows = [["Reading",pct("reading")],["Vocabulary",Math.round((pct("words")+pct("adj"))/2)],["Substitutes",pct("sub")],["If-clauses",pct("ifc")],["Writing",blogP]];
+  $("#testCheck").innerHTML = rows.map(r => '<div class="crow"><span>'+r[0]+'</span><div class="bar"><i style="width:'+r[1]+'%"></i></div><span>'+r[1]+'%</span></div>').join("");
 }
 function renderPlay(){
   $("#road").innerHTML = GAMES.map(g => {
-    const b = S.best[g.id];
-    const best = g.id === "boss" ? (b ? "Besiegt: " + b + "×" : "Noch nicht besiegt") : (b != null ? "Bestes Ergebnis: " + b + " / " + g.n : "Noch nicht gespielt");
+    let best;
+    if(g.id === "boss") best = S.best.boss ? "Besiegt: " + S.best.boss + "×" : "Noch nicht besiegt";
+    else if(g.id === "blog") best = S.blog ? "Entwurf: " + words(S.blog) + " Wörter" : "Noch nicht geschrieben";
+    else best = S.best[g.id] != null ? "Bestes Ergebnis: " + pct(g.id) + " %" : "Noch nicht gespielt";
     return '<button class="stop" data-play="'+g.id+'"><div class="art">'+ART[g.art]+'</div><div class="body"><span class="tag">'+g.tag+'</span><h3>'+g.title+'</h3><p>'+esc(g.desc)+'</p><span class="best">'+best+'</span></div></button>';
   }).join("");
 }
@@ -408,8 +406,7 @@ function renderLocker(){
   $("#lockerItems").innerHTML = Object.keys(KINDS).map(k => {
     const its = SHOP.filter(x => x.k === k && S.owned.includes(x.id));
     return '<h3 class="small">'+KINDS[k]+'</h3><div class="grid">'+its.map(x => {
-      const w = Object.assign({}, S.wear, {[k]: x.id});
-      const on = S.wear[k] === x.id;
+      const w = Object.assign({}, S.wear, {[k]: x.id}), on = S.wear[k] === x.id;
       return '<div class="item'+(on?" on":"")+'"><div class="av">'+avatar(w)+'</div><b>'+x.n+'</b><button class="btn'+(on?" ghost":"")+'" data-wear="'+x.id+'"'+(on?" disabled":"")+'>'+(on?"Angezogen":"Anziehen")+'</button></div>';
     }).join("")+'</div>';
   }).join("");
@@ -418,17 +415,14 @@ function renderShop(){
   $("#shopItems").innerHTML = Object.keys(KINDS).map(k => {
     const its = SHOP.filter(x => x.k === k && x.p > 0);
     return '<h3 class="small">'+KINDS[k]+'</h3><div class="grid">'+its.map(x => {
-      const w = Object.assign({}, S.wear, {[k]: x.id});
-      const own = S.owned.includes(x.id);
-      const can = S.coins >= x.p;
+      const w = Object.assign({}, S.wear, {[k]: x.id}), own = S.owned.includes(x.id), can = S.coins >= x.p;
       const lbl = own ? "Gekauft" : (can ? "Kaufen" : "Noch " + (x.p - S.coins) + " Münzen");
       return '<div class="item"><div class="av">'+avatar(w)+'</div><b>'+x.n+'</b><span class="pill" style="background:var(--line);color:var(--ink)"><span class="coin"></span>'+x.p+'</span><button class="btn'+(own?" ghost":"")+'" data-buy="'+x.id+'"'+(own||!can?" disabled":"")+'>'+lbl+'</button></div>';
     }).join("")+'</div>';
   }).join("");
 }
 function renderTrophies(){
-  const got = Object.keys(S.tro).length;
-  $("#trophyLead").textContent = got + " von " + TROPHIES.length + " Trophäen gesammelt.";
+  $("#trophyLead").textContent = Object.keys(S.tro).length + " von " + TROPHIES.length + " Trophäen gesammelt.";
   $("#trophyGrid").innerHTML = TROPHIES.map(t => '<div class="item trophy'+(S.tro[t.id]?" got":"")+'">'+cup(!!S.tro[t.id])+'<b>'+t.n+'</b><span style="font-size:14px;color:var(--mute)">'+t.d+'</span></div>').join("");
 }
 const VIEWS = ["play","locker","shop","trophies"];
@@ -436,110 +430,272 @@ function show(){
   let v = location.hash.slice(1);
   if(!VIEWS.includes(v)) v = "play";
   VIEWS.forEach(x => { $("#v-"+x).hidden = x !== v; });
-  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === v));
+  $$("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === v));
   renderTop();
   ({play:renderPlay,locker:renderLocker,shop:renderShop,trophies:renderTrophies})[v]();
 }
 
+/* ===== Aufgaben erzeugen ===== */
+const IN = (i, cls) => '<input class="gapin'+(cls?" "+cls:"")+'" data-g="'+i+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke '+(i+1)+'">';
+const gapTask = (s, ans, tip, extra) => Object.assign({type:"gaps", s, ans:ans.map(a => a.split("|")), tip}, extra||{});
+const tAdj = (list, bank) => list.map(x => gapTask(x.s, [x.a], x.t, {bank, hint:"Put in the right adjective. Du brauchst nicht alle Wörter."}));
+const tSub = list => list.map(x => gapTask(x.s, [x.a], x.t, {bank:["be able to","be allowed to","have to"], hint:"Put in the right substitute form. Use the simple past."}));
+const ifTip = "if-Teil: simple present (he/she/it → -s!). Hauptsatz: will + Verb. Verneint: doesn't/don't bzw. won't.";
+const tIf = list => list.map(x => gapTask(x.s, x.a, ifTip, {hint:"Complete the sentence. if-clause type I", cls:"short"}));
+const mask = w => { w = w.replace(/\s*\(AE\)/,""); const to = w.startsWith("to ") ? "to " : "", c = w.slice(to.length); return to + c.charAt(0) + c.slice(1).replace(/[A-Za-zäöüÄÖÜ]/g,"_"); };
+const tWord = list => list.map(v => ({type:"word", v, tip:"So sieht das Wort aus: " + mask(v.show)}));
+function adjRound(n){
+  const pick = shuffle(ADJ).slice(0, n);
+  const extra = shuffle(ADJ.filter(x => !pick.includes(x))).slice(0, 3);
+  const bank = shuffle([...pick, ...extra].map(x => x.a.split("|")[0]));
+  return tAdj(pick, bank);
+}
+
 /* ===== Spiel ===== */
 let G = null;
-function start(id){
-  const daily = id === "daily";
-  const g = daily ? {id:"daily",title:"Daily Challenge",n:6} : GAMES.find(x => x.id === id);
-  let qs;
-  if(daily) qs = shuffle([...shuffle(RULES).slice(0,2),...shuffle(TIME).slice(0,2),...shuffle(DINER).slice(0,2)]);
-  else if(id === "boss") qs = shuffle(VOCAB);
-  else qs = shuffle(g.pool).slice(0, g.n);
-  G = {g, id, qs, i:0, right:0, streak:0, coins:0, res:[], done:false, hp:12, max:12, hearts:3, rev:false,
-       double: daily && S.lastDaily !== today()};
-  $("#gTitle").textContent = g.title;
-  $("#game").classList.add("open");
-  document.body.style.overflow = "hidden";
+function openGame(title){ $("#gTitle").textContent = title; $("#game").classList.add("open"); document.body.style.overflow = "hidden"; $("#game").scrollTop = 0; }
+function start(id, opt){
+  const g = id === "daily" ? {id:"daily",title:"Daily Challenge"} : GAMES.find(x => x.id === id);
+  if(id === "words" && !opt) return pickSet();
+  if(id === "reading" && !opt) return pickStory();
+  if(id === "blog") return blog();
+  let tasks, story = null;
+  if(id === "words") tasks = tWord(shuffle(opt === "mix" ? VOC : VOC.filter(v => v.set === opt)).slice(0, 10));
+  else if(id === "adj") tasks = adjRound(8);
+  else if(id === "sub") tasks = tSub(shuffle(SUB).slice(0, 9));
+  else if(id === "ifc") tasks = tIf(shuffle(IFC).slice(0, 6));
+  else if(id === "boss") tasks = tWord(shuffle(VOC));
+  else if(id === "daily") tasks = shuffle([...tSub(shuffle(SUB).slice(0,2)), ...tIf(shuffle(IFC).slice(0,2)), ...adjRound(2)]);
+  else if(id === "reading"){
+    story = STORIES.find(s => s.id === opt);
+    tasks = [
+      ...shuffle(story.rwn).slice(0, 6).map(r => ({type:"rwn", s:r[0], a:r[1], ex:r[2]||""})),
+      ...shuffle(story.corr).slice(0, 3).map(c => ({type:"corr", s:c[0], need:c[1], model:c[2]})),
+      ...shuffle(story.q).slice(0, 3).map(q => ({type:"q", s:q[0], need:q[1], model:q[2], min:q[3]}))];
+  }
+  G = {id, opt, g, tasks, story, i:0, score:0, max:0, coins:0, res:[], streak:0, hp:10, maxHp:10, hearts:4,
+       double: id === "daily" && S.lastDaily !== today()};
+  G.max = id === "boss" ? 0 : tasks.reduce((s, t) => s + (t.type === "gaps" ? t.ans.length : 1), 0);
+  openGame(g.title + (story ? " · " + story.title : ""));
   ask();
 }
-function ask(){
-  G.done = false;
-  const boss = G.id === "boss";
-  let head, opts, correct, tip;
-  if(boss){
-    const v = G.qs[G.i % G.qs.length];
-    G.rev = Math.random() < 0.35;
-    const others = shuffle(VOCAB.filter(x => x !== v)).slice(0,3);
-    correct = G.rev ? v.de : v.en;
-    opts = shuffle([correct, ...others.map(x => G.rev ? x.de : x.en)]);
-    head = '<span class="hint">'+(G.rev ? "Was heißt das auf Deutsch?" : "What's the English word?")+'</span>'+esc(G.rev ? v.en : v.de);
-    tip = "Thema: " + v.c + ". Das Wort beginnt mit „" + correct.charAt(0) + "…“.";
-  } else {
-    const q = G.qs[G.i];
-    correct = q.o[0]; opts = shuffle(q.o); tip = q.t;
-    head = '<span class="hint">Choose the right words. · Wähle die richtige Lösung.</span>'+esc(q.q).replace("___",'<span class="gap" id="gap">___</span>');
-  }
-  G.cur = {opts, correct, tip};
-  const top = boss
-    ? '<div class="boss"><div id="tor">'+TORNADO+'</div><div><b>Tornado</b><div class="hp"><i style="width:'+(G.hp/G.max*100)+'%"></i></div><div class="hearts">'+[0,1,2].map(i=>heart(i<G.hearts)).join("")+'</div></div></div>'
-    : '<div class="dots">'+G.qs.map((_,i)=>'<i class="'+(G.res[i]===true?"r":G.res[i]===false?"w":i===G.i?"c":"")+'"></i>').join("")+'</div>';
-  $("#stage").innerHTML = top + '<div class="prompt">'+head+'</div><div class="opts">'+
-    opts.map((o,i)=>'<button class="opt" data-ans="'+i+'">'+esc(o)+'</button>').join("")+
-    '</div><div id="fb"></div><div class="row" id="ctl"><button class="btn ghost" id="tipBtn">Tipp</button></div>';
-  $("#gCoins").textContent = G.coins;
-  $("#stage").scrollIntoView({block:"start"});
+function pickSet(){
+  openGame("Word Rodeo");
+  const cnt = k => VOC.filter(v => v.set === k).length;
+  $("#stage").className = "stage";
+  $("#stage").innerHTML = '<div class="card" style="margin-top:20px"><h3 style="font-size:22px">Which words do you want to practise?</h3><p class="hint" style="margin-top:8px">Welche Vokabeln willst du üben? Jede Runde hat 10 Wörter.</p><div class="sets">'+
+    Object.keys(SETS).map(k => '<button class="btn ghost" data-set="'+k+'">'+esc(SETS[k])+'<small>'+cnt(k)+' Wörter'+(S.sets[k]?' · schon geübt':'')+'</small></button>').join("")+
+    '<button class="btn" data-set="mix">Mix: all words<small>'+VOC.length+' Wörter</small></button></div></div>';
 }
-function answer(i){
-  if(G.done) return;
-  G.done = true;
-  const pick = G.cur.opts[i], ok = pick === G.cur.correct;
-  document.querySelectorAll(".opt").forEach((b,j) => {
-    b.disabled = true;
-    if(G.cur.opts[j] === G.cur.correct) b.classList.add("right");
-    else if(j === i) b.classList.add("wrong");
-  });
-  const gap = $("#gap"); if(gap) gap.textContent = G.cur.correct;
-  const earn = G.double ? 2 : 1;
-  if(ok){ G.right++; G.streak++; G.coins += earn; if(G.streak >= 10) award("streak"); }
-  else { G.streak = 0; }
-  const boss = G.id === "boss";
+function pickStory(){
+  openGame("Midwest Stories");
+  $("#stage").className = "stage";
+  $("#stage").innerHTML = '<div class="card" style="margin-top:20px"><h3 style="font-size:22px">Choose a story</h3><p class="hint" style="margin-top:8px">Lies die Geschichte genau. Der Text bleibt beim Lösen sichtbar.</p><div class="sets">'+
+    STORIES.map(s => '<button class="btn ghost" data-story="'+s.id+'">'+esc(s.title)+'<small>'+(S.stories[s.id] != null ? 'Bestes Ergebnis: '+Math.round(S.stories[s.id])+' %' : 'Noch nicht gelesen')+'</small></button>').join("")+'</div></div>';
+}
+function dotsHtml(){
+  return '<div class="dots">'+G.tasks.map((_,i)=>'<i class="'+(G.res[i]||(i===G.i?"c":""))+'"></i>').join("")+'</div>';
+}
+function ask(){
+  const t = G.tasks[G.id === "boss" ? G.i % G.tasks.length : G.i];
+  G.t = t; G.try = 1; G.state = "answer";
+  let top = "", body = "";
+  if(G.id === "boss") top = '<div class="boss"><div id="tor">'+TORNADO+'</div><div><b>Tornado</b><div class="hp"><i style="width:'+(G.hp/G.maxHp*100)+'%"></i></div><div class="hearts">'+[0,1,2,3].map(i=>heart(i<G.hearts)).join("")+'</div></div></div>';
+  else top = dotsHtml();
+  if(t.type === "word"){
+    body = '<div class="card"><span class="hint">'+(G.id==="boss"?"Type the English word. Nur ein Versuch!":"Type the English word. · Schreib das englische Wort.")+'</span><div class="de">'+esc(t.v.de)+'</div>'+
+      (/\(AE\)/.test(t.v.en)?'<span class="hint" style="margin-top:6px">American English</span>':'')+
+      '<input class="t" id="w" style="margin-top:14px" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="English …"></div>';
+  } else if(t.type === "gaps"){
+    let i = 0;
+    const s = esc(t.s).replace(/\{(\d)\}/g, () => IN(i++, t.cls));
+    body = '<div class="card"><span class="hint">'+esc(t.hint)+'</span>'+(t.bank?'<div class="bank">'+t.bank.map(b=>'<span>'+esc(b)+'</span>').join("")+'</div>':'')+'<div class="prompt">'+s+'</div></div>';
+  } else if(t.type === "rwn"){
+    body = '<div class="card"><span class="hint">Is the information right, wrong or not in the text?</span><div class="prompt">'+esc(t.s)+'</div></div><div class="opts">'+
+      [["r","right"],["w","wrong"],["n","not in the text"]].map(o=>'<button class="opt" data-rwn="'+o[0]+'">'+o[1]+'</button>').join("")+'</div>';
+  } else {
+    body = '<div class="card"><span class="hint">'+(t.type==="corr"?"This sentence is wrong. Write the correct sentence.":"Answer the question. Write a complete sentence.")+'</span><div class="prompt">'+esc(t.s)+'</div>'+
+      '<input class="t" id="w" style="margin-top:12px" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Write a sentence …"></div>';
+  }
+  const ctl = t.type === "rwn" ? '<div class="row ctl" id="ctl"></div>' : '<div class="row ctl" id="ctl"><button class="btn" id="checkBtn">Check</button>'+(G.id==="boss"?'':'<button class="btn ghost" id="tipBtn">Tipp</button>')+'</div>';
+  const main = top + body + '<div id="fb"></div>' + ctl;
+  const st = $("#stage");
+  if(G.story){
+    st.className = "stage wide";
+    st.innerHTML = '<div class="read"><div class="story"><h3>'+esc(G.story.title)+'</h3>'+G.story.text.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div>'+main+'</div></div>';
+  } else { st.className = "stage"; st.innerHTML = main; }
+  $("#gCoins").textContent = G.coins;
+  const f = $("#stage input"); if(f) f.focus({preventScroll:true});
+}
+function tipText(t){
+  if(t.type === "corr") return "Lies die Stelle im Text noch einmal. Welches Wort ist falsch?";
+  if(t.type === "q") return "Suche die Antwort im Text und schreib einen ganzen Satz.";
+  return t.tip;
+}
+function check(){
+  const t = G.t;
+  if(G.state !== "answer") return;
+  if(t.type === "word"){
+    const inp = $("#w"), v = inp.value;
+    if(!v.trim()) return inp.focus();
+    if(vocabOk(v, t.v.en)) return result(true, inp);
+    if(G.id === "boss") return result(false, inp);
+    if(G.try === 1){ G.try = 2; inp.classList.add("no"); return fb("no", close(v, vocabForms(t.v.en)) ? "Fast! Prüfe die Schreibung." : "Not quite – try again!", "Tipp: " + t.tip); }
+    return result(false, inp);
+  }
+  if(t.type === "gaps"){
+    const ins = $$(".gapin");
+    if(ins.some(x => !x.value.trim() && !x.disabled)) return ins.find(x => !x.value.trim()).focus();
+    let allOk = true, nearly = false;
+    ins.forEach((x,i) => {
+      if(x.disabled) return;
+      const ok = same(x.value, t.ans[i]);
+      x.classList.toggle("ok", ok); x.classList.toggle("no", !ok);
+      if(ok){ x.disabled = true; x.dataset.p = G.try === 1 ? 1 : .5; }
+      else { allOk = false; if(close(x.value, t.ans[i])) nearly = true; }
+    });
+    if(allOk) return result(true);
+    if(G.try === 1){ G.try = 2; return fb("no", nearly ? "Fast! Prüfe die Schreibung." : "Not quite – try again!", "Tipp: " + t.tip); }
+    return result(false);
+  }
+  if(t.type === "corr" || t.type === "q"){
+    const inp = $("#w"), v = inp.value;
+    if(words(v) < (t.type === "q" ? 4 : 3)) return fb("tip", "Write a complete sentence.", "Schreib einen ganzen Satz mit Subjekt und Verb.");
+    if(hasAll(v, t.need, t.min)) return result(true, inp);
+    if(G.try === 1){ G.try = 2; inp.classList.add("no"); return fb("no", "Not quite – try again!", tipText(t)); }
+    return result(false, inp);
+  }
+}
+function fb(kind, title, text){
+  $("#fb").innerHTML = '<div class="fb '+kind+'"><b>'+esc(title)+'</b>'+(text?esc(text):"")+'</div>';
+}
+function result(ok, inp){
+  const t = G.t, boss = G.id === "boss";
+  G.state = "next";
+  let pts = 0, max = 1;
+  if(t.type === "gaps"){
+    const ins = $$(".gapin"); max = ins.length;
+    ins.forEach((x,i) => { if(x.disabled) pts += +x.dataset.p; else { x.value = t.ans[i][0]; x.classList.add("no"); } x.disabled = true; });
+  } else pts = ok ? (G.try === 1 ? 1 : .5) : 0;
+  if(inp){ inp.classList.remove("no"); inp.classList.add(ok ? "ok" : "no"); inp.disabled = true; }
+  const first = pts === max && G.try === 1;
+  const earn = Math.round((G.try === 1 ? pts : 0) * (G.double ? 2 : 1));
+  G.score += pts; G.coins += earn;
+  if(first){ G.streak++; if(G.streak >= 10) award("streak"); } else G.streak = 0;
   if(boss){
-    if(ok) G.hp--; else { G.hearts--; const t=$("#tor"); if(t) t.classList.add("shake"); }
-    const bar = document.querySelector(".hp i"); if(bar) bar.style.width = (G.hp/G.max*100) + "%";
-    const h = document.querySelector(".hearts"); if(h) h.innerHTML = [0,1,2].map(k=>heart(k<G.hearts)).join("");
-  } else G.res[G.i] = ok;
+    if(ok) G.hp--; else { G.hearts--; const tr = $("#tor"); if(tr) tr.classList.add("shake"); }
+    const bar = $(".hp i"); if(bar) bar.style.width = (G.hp/G.maxHp*100) + "%";
+    const h = $(".hearts"); if(h) h.innerHTML = [0,1,2,3].map(k=>heart(k<G.hearts)).join("");
+  } else {
+    G.res[G.i] = pts === max ? (G.try === 1 ? "r" : "h") : pts > 0 ? "h" : "w";
+    const d = $$(".dots i")[G.i]; if(d) d.className = G.res[G.i];
+  }
+  let sol = "";
+  if(t.type === "word") sol = ok ? "" : "Richtig ist: " + t.v.show.replace(/\s*\(AE\)/,"");
+  if(t.type === "gaps" && pts < max) sol = "Lösung: " + t.ans.map(a => a[0]).join(" … ") + ". " + t.tip;
+  if(t.type === "corr" || t.type === "q") sol = (ok ? "Musterlösung: " : "So könnte die Antwort lauten: ") + t.model;
   const praise = ["Great!","Well done!","Awesome!","Super!","Yes!"][Math.floor(Math.random()*5)];
-  $("#fb").innerHTML = ok
-    ? '<div class="fb ok"><b>'+praise+' +'+earn+' coin'+(earn>1?"s":"")+'</b></div>'
-    : '<div class="fb no"><b>Not quite.</b>Richtig ist: <strong>'+esc(G.cur.correct)+'</strong><br>'+esc(G.cur.tip)+'</div>';
-  const last = boss ? (G.hp <= 0 || G.hearts <= 0) : G.i >= G.qs.length - 1;
+  fb(pts === max ? "ok" : "no", pts === max ? praise + (earn ? " +" + earn + " coin" + (earn > 1 ? "s" : "") : "") : pts > 0 ? "Partly right." : "Not quite.", sol);
+  const last = boss ? (G.hp <= 0 || G.hearts <= 0) : G.i >= G.tasks.length - 1;
   $("#ctl").innerHTML = '<button class="btn" id="next">'+(last ? "Ergebnis ansehen" : "Next ▶")+'</button>';
   $("#gCoins").textContent = G.coins;
-  $("#next").focus();
+  $("#next").focus({preventScroll:true});
+}
+function answerRwn(c){
+  if(G.state !== "answer") return;
+  const t = G.t, ok = c === t.a;
+  $$(".opt").forEach(b => { b.disabled = true; if(b.dataset.rwn === t.a) b.classList.add("right"); else if(b.dataset.rwn === c) b.classList.add("wrong"); });
+  G.t = Object.assign({}, t, {type:"rwnDone"});
+  result(ok);
+  const name = {r:"right",w:"wrong",n:"not in the text"}[t.a];
+  if(!ok || t.ex) $("#fb").insertAdjacentHTML("beforeend", '<div class="fb tip">Die Lösung ist <strong>'+name+'</strong>.'+(t.ex?" "+esc(t.ex):"")+'</div>');
 }
 function next(){
   const boss = G.id === "boss";
-  if(boss ? (G.hp <= 0 || G.hearts <= 0) : G.i >= G.qs.length - 1) return finish();
+  if(boss ? (G.hp <= 0 || G.hearts <= 0) : G.i >= G.tasks.length - 1) return finish();
   G.i++; ask();
 }
 function finish(){
-  const g = G.g, boss = G.id === "boss", daily = G.id === "daily";
+  const boss = G.id === "boss", daily = G.id === "daily";
   let title, line, bonus = 0;
   if(boss){
-    const won = G.hp <= 0;
-    if(won){ bonus = 15; S.best.boss = (S.best.boss||0) + 1; award("boss"); title = "You beat the tornado!"; line = "Der Sturm ist vorbei. Bonus: +15 Münzen."; }
-    else { title = "The tornado won …"; line = "Du hast " + (G.max - G.hp) + " von " + G.max + " Treffern geschafft. Versuch es nochmal!"; }
+    if(G.hp <= 0){ bonus = 15; S.best.boss = (S.best.boss||0) + 1; award("boss"); title = "You beat the tornado!"; line = "Der Sturm ist vorbei. Bonus: +15 Münzen."; }
+    else { title = "The tornado won …"; line = "Du hast " + (G.maxHp - G.hp) + " von " + G.maxHp + " Treffern geschafft. Versuch es nochmal!"; }
   } else {
-    const n = G.qs.length, perfect = G.right === n;
+    const p = Math.round(G.score / G.max * 100), perfect = G.score === G.max;
     if(perfect){ bonus = 5; award("perfect"); }
-    if(!daily) S.best[g.id] = Math.max(S.best[g.id] ?? 0, G.right);
-    title = perfect ? "Perfect!" : G.right >= n*0.6 ? "Good job!" : "Keep practising!";
-    line = G.right + " von " + n + " richtig." + (perfect ? " Bonus: +5 Münzen." : "");
+    if(!daily) S.best[G.id] = Math.max(S.best[G.id] || 0, p);
+    if(G.id === "words"){ S.sets[G.opt] = true; if(Object.keys(SETS).every(k => S.sets[k]) || G.opt === "mix" && Object.keys(SETS).every(k => S.sets[k])) award("words"); }
+    if(G.id === "reading"){ S.stories[G.opt] = Math.max(S.stories[G.opt] || 0, p); if(STORIES.every(s => S.stories[s.id] != null)) award("reader"); }
+    title = perfect ? "Perfect!" : p >= 60 ? "Good job!" : "Keep practising!";
+    line = String(G.score).replace(".",",") + " von " + G.max + " Punkten (" + p + " %)." + (perfect ? " Bonus: +5 Münzen." : "");
     if(daily && G.double){ S.lastDaily = today(); if(!S.days.includes(today())) S.days.push(today()); if(S.days.length >= 3) award("daily"); line += " Daily challenge geschafft!"; }
   }
-  G.coins += bonus;
-  addCoins(G.coins);
-  if(!daily){ S.played[G.id] = true; }
+  G.coins += bonus; addCoins(G.coins);
+  if(!daily) S.played[G.id] = true;
   award("first");
   if(GAMES.every(x => S.played[x.id])) award("all");
   save();
   $("#gCoins").textContent = G.coins;
+  $("#stage").className = "stage";
   $("#stage").innerHTML = '<div class="end"><div class="bigav" style="margin:0 auto">'+avatar(S.wear)+'</div><h2>'+title+'</h2><p class="big">'+line+'</p><p class="big"><span class="pill" style="background:var(--wheat);color:#13233a"><span class="coin"></span>+'+G.coins+' Münzen</span></p><div class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="again">Nochmal spielen</button><button class="btn ghost" id="back">Zur Karte</button></div></div>';
+  G.state = "end";
+}
+
+/* ===== Blog Studio ===== */
+const UNITWORDS = [...new Set(VOC.flatMap(v => v.ans.map(a => norm(a.replace(/\(AE\)/,"").replace(/\([^)]*\)/g,"")).replace(/^to /,"").replace(/\b(sb|sth)\b/g,"").trim())).filter(w => w.length > 3))];
+const PAST = /\b(was|were|had|went|met|did|made|saw|got|came|took|felt|found|ate|gave|said|told|wore|began|thought|bought|could|[a-z]{2,}ed)\b/gi;
+function blog(){
+  G = {id:"blog", state:"blog"};
+  openGame("Blog Studio");
+  $("#stage").className = "stage wide";
+  $("#stage").innerHTML = '<div class="blog"><div>'+
+   '<div class="card"><span class="hint">Writing · about 100 words</span><p style="margin:0;font-weight:800">'+esc(BLOG.task)+'</p><ul class="list">'+BLOG.points.map((p,i)=>'<li><input type="checkbox" id="pt'+i+'"><label for="pt'+i+'">'+esc(p)+'</label></li>').join("")+'</ul></div>'+
+   '<div style="margin-top:16px"><label class="l" for="blogTxt">My first high school week</label><textarea id="blogTxt" spellcheck="false" placeholder="Hi everybody! …"></textarea></div>'+
+   '<div class="row ctl"><button class="btn" id="blogDone">Fertig – prüfen</button><button class="btn ghost" id="blogCopy">Text kopieren</button><button class="btn ghost" id="blogClear">Neu anfangen</button></div><div id="fb"></div>'+
+   '</div><div><div class="card"><h3 style="font-size:18px">Checklist</h3><ul class="list auto" id="auto"></ul><span class="hint" style="margin-top:8px">Unit words you used:</span><div class="used" id="used"></div></div>'+
+   '<div class="card ph" style="margin-top:16px"><h3 style="font-size:18px">Word bank</h3><span class="hint">Tippe auf einen Baustein, um ihn einzufügen. Ergänze die Lücken (…) mit eigenen Ideen.</span>'+
+   Object.keys(BLOG.phrases).map(k => '<h4>'+esc(k)+'</h4><div class="chips">'+BLOG.phrases[k].map(p => '<button data-ph="'+esc(p)+'">'+esc(p)+'</button>').join("")+'</div>').join("")+'</div></div></div>';
+  const ta = $("#blogTxt"); ta.value = S.blog || "";
+  ta.addEventListener("input", () => { S.blog = ta.value; save(); blogCheck(); });
+  blogCheck();
+}
+function blogCheck(){
+  const txt = $("#blogTxt").value, n = words(txt), low = " " + norm(txt) + " ";
+  const used = UNITWORDS.filter(w => low.includes(" " + w + " "));
+  const past = (txt.match(PAST) || []).length;
+  const items = [
+    [n >= 90, n + " / 100 Wörter"],
+    [past >= 4, "Simple past benutzt (" + past + "×) – für deine erste Woche"],
+    [/germany|german/.test(low), "Vergleich mit Deutschland (Germany / German schools)"],
+    [used.length >= 5, used.length + " Wörter aus der Unit (Ziel: 5)"],
+    [/\b(i feel|i'm|i am|feel)\b/.test(txt.toLowerCase()), "Gefühle beschrieben (I feel …)"]];
+  $("#auto").innerHTML = items.map(x => '<li class="'+(x[0]?"ok":"")+'">'+esc(x[1])+'</li>').join("");
+  $("#used").innerHTML = used.slice(0, 30).map(w => '<span>'+esc(w)+'</span>').join("") || '<span style="background:var(--line)">noch keine</span>';
+  return {n, ok: items.every(x => x[0])};
+}
+function insertPhrase(p){
+  const ta = $("#blogTxt"), s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? s;
+  const before = ta.value.slice(0, s), add = (before && !/\s$/.test(before) ? " " : "") + p + " ";
+  ta.value = before + add + ta.value.slice(e);
+  const pos = s + add.length; ta.focus(); ta.setSelectionRange(pos, pos);
+  S.blog = ta.value; save(); blogCheck();
+}
+function blogDone(){
+  const r = blogCheck(), ticks = $$(".list input[type=checkbox]").filter(x => x.checked).length;
+  if(r.n < 80) return fb("no", "Noch etwas zu kurz.", "Du hast " + r.n + " Wörter. Schreib ungefähr 100 Wörter.");
+  if(ticks < BLOG.points.length) return fb("no", "Hast du an alles gedacht?", "Hake oben alle Punkte ab, über die du geschrieben hast. Es fehlen noch " + (BLOG.points.length - ticks) + ".");
+  if(r.n >= 90) award("blogger");
+  let msg = "Lies deinen Text noch einmal: Großschreibung, Satzzeichen, Zeitformen.";
+  if(S.blogPaid !== today()){ S.blogPaid = today(); addCoins(10); msg = "+10 Münzen! " + msg; }
+  S.played.blog = true; if(GAMES.every(x => S.played[x.id])) award("all");
+  save(); $("#gCoins").textContent = S.coins;
+  fb("ok", "Great blog!", msg + " Zeig ihn gern deiner Lehrkraft.");
+}
+async function blogCopy(){
+  const ta = $("#blogTxt");
+  try{ await navigator.clipboard.writeText(ta.value); toast("Text kopiert!"); }
+  catch(e){ ta.focus(); ta.select(); toast("Text markiert – jetzt kopieren."); }
 }
 function quit(){
   $("#game").classList.remove("open");
@@ -547,12 +703,15 @@ function quit(){
   G = null; show();
 }
 
-/* ===== Klicks ===== */
+/* ===== Klicks & Tasten ===== */
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return;
   if(t.dataset.go){ if(location.hash === "#"+t.dataset.go) show(); else location.hash = t.dataset.go; return; }
   if(t.dataset.play) return start(t.dataset.play);
-  if(t.dataset.ans != null) return answer(+t.dataset.ans);
+  if(t.dataset.set) return start("words", t.dataset.set);
+  if(t.dataset.story) return start("reading", t.dataset.story);
+  if(t.dataset.rwn) return answerRwn(t.dataset.rwn);
+  if(t.dataset.ph) return insertPhrase(t.dataset.ph);
   if(t.dataset.wear){ const x = item(t.dataset.wear); S.wear[x.k] = x.id; save(); return show(); }
   if(t.dataset.buy){
     const x = item(t.dataset.buy);
@@ -562,20 +721,33 @@ document.addEventListener("click", e => {
   }
   switch(t.id){
     case "dailyBtn": return start("daily");
-    case "tipBtn": $("#fb").innerHTML = '<div class="fb" style="background:var(--card);box-shadow:0 3px 0 var(--line)"><b>Tipp</b>'+esc(G.cur.tip)+'</div>'; return;
+    case "checkBtn": return check();
+    case "tipBtn": return fb("tip", "Tipp", tipText(G.t));
     case "next": return next();
-    case "again": return start(G.id);
+    case "again": return start(G.id, G.opt);
     case "back": case "quit": return quit();
+    case "blogDone": return blogDone();
+    case "blogCopy": return blogCopy();
+    case "blogClear":
+      $("#fb").innerHTML = '<div class="fb no"><b>Text wirklich löschen?</b><div class="row" style="margin-top:8px"><button class="btn red" id="blogClearYes">Ja, löschen</button><button class="btn ghost" id="blogClearNo">Nein</button></div></div>'; return;
+    case "blogClearYes": S.blog = ""; save(); $("#blogTxt").value = ""; $("#fb").innerHTML = ""; return blogCheck();
+    case "blogClearNo": $("#fb").innerHTML = ""; return;
     case "resetBtn":
-      $("#resetRow").innerHTML = '<span>Wirklich alles löschen? Münzen, Shop-Teile und Trophäen sind dann weg.</span><button class="btn red" id="resetYes">Ja, löschen</button><button class="btn ghost" id="resetNo">Abbrechen</button>'; return;
+      $("#resetRow").innerHTML = '<span>Wirklich alles löschen? Münzen, Shop-Teile, Trophäen und der Blog sind dann weg.</span><button class="btn red" id="resetYes">Ja, löschen</button><button class="btn ghost" id="resetNo">Abbrechen</button>'; return;
     case "resetYes": S = fresh(); save(); $("#name").value = ""; $("#resetRow").innerHTML = '<button class="btn ghost" id="resetBtn">Fortschritt löschen</button>'; toast("Fortschritt gelöscht."); return show();
     case "resetNo": $("#resetRow").innerHTML = '<button class="btn ghost" id="resetBtn">Fortschritt löschen</button>'; return;
   }
 });
 document.addEventListener("keydown", e => {
-  if(!G || !$("#game").classList.contains("open")) return;
+  if(!G || !$("#game").classList.contains("open") || e.target.tagName === "TEXTAREA") return;
   if(e.key === "Escape") return quit();
-  if(!G.done && /^[1-4]$/.test(e.key)){ const b = document.querySelectorAll(".opt")[+e.key-1]; if(b) answer(+e.key-1); }
+  if(e.key !== "Enter") return;
+  if(G.state === "answer" && e.target.classList && e.target.classList.contains("gapin")){
+    const ins = $$(".gapin").filter(x => !x.disabled), k = ins.indexOf(e.target);
+    if(k > -1 && k < ins.length - 1 && !ins[k+1].value.trim()){ e.preventDefault(); return ins[k+1].focus(); }
+  }
+  if(G.state === "answer" && G.t && G.t.type !== "rwn"){ e.preventDefault(); return check(); }
+  if(G.state === "next" && e.target.id !== "next"){ e.preventDefault(); return next(); }
 });
 $("#name").value = S.name;
 $("#name").addEventListener("input", e => { S.name = e.target.value; save(); });

@@ -1,7 +1,8 @@
-# Midwest Quest · English 8 E
+# Midwest Quest · English 8 E-Kurs
 
-Übungsseite zur Unit „Teens in the Midwest“: Modalverben, Ersatzformen, if-clauses Typ I und Vokabeln.
+Übungsseite von Frau Bitter und Herrn Resulaj zur Klassenarbeit No. 2 (Unit 2 „Teens in the Midwest“).
 
 Online: https://fraubitter.github.io/english8e/
 
-Aufgaben und Vokabeln stehen oben im Skript in `index.html` (Abschnitt „INHALTE“).
+- **index.html** – die Seite (Spiele, Münzen, Shop, Trophäen)
+- **inhalte.js** – alle Inhalte: Vokabeln, Adjektive, Substitute forms, If-clauses, Lesetexte, Blog-Bausteine. Hier kannst du Aufgaben ändern oder ergänzen.
